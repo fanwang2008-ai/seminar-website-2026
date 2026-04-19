@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家族办公室顾问能力体系 · 实战转型闭门研讨会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c5b07a;
+            --gold-light: #c9b896;
+            --gold-dark: #a89868;
+            --navy-dark: #0a1628;
+            --navy: #1a2845;
+            --navy-light: #2a3855;
+            --cream: #f5f1e8;
+            --text-light: #e8e4dc;
+            --text-muted: #9a948a;
+        }
+
+        body {
+            font-family: 'Crimson Pro', 'Noto Serif SC', Georgia, serif;
+            background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-dark) 100%);
+            color: var(--text-light);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            border-bottom: 1px solid rgba(197, 176, 122, 0.15);
+        }
+
+        .hero-overline {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            color: var(--cream);
+        }
+
+        .hero-title .en {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--gold-light);
+            display: block;
+            margin-top: 8px;
+        }
+
+        .hero-edition {
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(197, 176, 122, 0.2);
+            display: inline-block;
+        }
+
+        .hero-speaker {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(197, 176, 122, 0.1);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 30px;
+        }
+
+        .section-content {
+            font-size: 17px;
+            color: var(--text-light);
+            line-height: 1.9;
+        }
+
+        .section-content p {
+            margin-bottom: 1.5em;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(197, 176, 122, 0.08);
+            border-left: 2px solid var(--gold);
+            padding: 25px 30px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        /* About Course */
+        .about-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .about-list li {
+            padding-left: 25px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .about-list li::before {
+            content: '§';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Accordion */
+        .accordion {
+            margin: 30px 0;
+        }
+
+        .accordion-item {
+            border: 1px solid rgba(197, 176, 122, 0.15);
+            margin-bottom: 8px;
+            background: rgba(26, 40, 69, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.active {
+            border-color: rgba(197, 176, 122, 0.4);
+            background: rgba(26, 40, 69, 0.8);
+        }
+
+        .accordion-header {
+            padding: 22px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(197, 176, 122, 0.08);
+        }
+
+        .accordion-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--cream);
+        }
+
+        .accordion-title .en {
+            font-size: 13px;
+            color: var(--gold-light);
+            font-weight: 400;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .accordion-icon {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--gold-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-icon::after {
+            content: '+';
+            color: var(--gold);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .accordion-item.active .accordion-icon::after {
+            content: '−';
+            color: var(--navy-dark);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+        }
+
+        .accordion-inner {
+            padding: 0 25px 25px;
+            border-top: 1px solid rgba(197, 176, 122, 0.1);
+            padding-top: 20px;
+        }
+
+        .accordion-quote {
+            font-size: 14px;
+            color: var(--gold-light);
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 1px solid var(--gold-dark);
+        }
+
+        .accordion-subtitle {
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 20px 0 12px;
+        }
+
+        .accordion-list {
+            list-style: none;
+        }
+
+        .accordion-list li {
+            padding: 8px 0;
+            padding-left: 18px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .accordion-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold-dark);
+        }
+
+        .accordion-output {
+            margin-top: 20px;
+            padding: 15px 18px;
+            background: rgba(197, 176, 122, 0.1);
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--gold-light);
+        }
+
+        .accordion-output strong {
+            color: var(--gold);
+        }
+
+        /* Takeaways */
+        .takeaways {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .takeaway-item {
+            background: rgba(197, 176, 122, 0.06);
+            padding: 20px 25px;
+            border-left: 2px solid var(--gold-dark);
+        }
+
+        .takeaway-item h4 {
+            font-size: 13px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .takeaway-item p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Participants */
+        .participants-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .participants-list li {
+            padding: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .participants-list li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: var(--gold);
+        }
+
+        .not-suitable {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(139, 69, 69, 0.1);
+            border-left: 2px solid #8b4a4a;
+            font-size: 14px;
+            color: #d4a5a5;
+        }
+
+        /* Speaker */
+        .speaker-section {
+            background: rgba(197, 176, 122, 0.05);
+        }
+
+        .speaker-title {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 5px;
+        }
+
+        .speaker-subtitle {
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .speaker-block {
+            margin-bottom: 20px;
+        }
+
+        .speaker-block h4 {
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 18px 0 8px;
+        }
+
+        .speaker-block p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .speaker-compact-list {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .speaker-compact-list li {
+            padding: 4px 0;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .speaker-compact-list li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--gold-dark);
+        }
+
+        /* Info Table */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+
+        .info-table td {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(197, 176, 122, 0.1);
+            font-size: 15px;
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .info-table td:first-child {
+            color: var(--gold);
+            width: 140px;
+            font-weight: 500;
+        }
+
+        .info-table td:last-child {
+            color: var(--text-light);
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0 80px;
+        }
+
+        .cta-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(197, 176, 122, 0.15);
+            text-align: center;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 50px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .hero-title .en {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .section-content {
+                font-size: 16px;
+            }
+
+            .takeaways {
+                grid-template-columns: 1fr;
+            }
+
+            .accordion-header {
+                padding: 18px 20px;
+            }
+
+            .accordion-inner {
+                padding: 0 20px 20px;
+            }
+
+            .info-table td:first-child {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <p class="hero-overline">Family Office Advisory Programme</p>
+            <h1 class="hero-title">
+                家族办公室顾问能力体系
+                <span class="en">实战转型闭门研讨会</span>
+            </h1>
+            <div class="hero-edition">第三期 · 2026年5月12–14日 · 上海西虹桥</div>
+            <p class="hero-speaker">主讲人：王璠 Fan Wang @Fan律全球家办圈（及特邀嘉宾）</p>
+        </div>
+    </header>
+
+    <!-- Background -->
+    <section>
+        <div class="container">
+            <p class="section-label">Background</p>
+            <h2 class="section-title">一个行业正在发生的结构性转变</h2>
+            <div class="section-content">
+                <p>中国正在经历历史上规模最大的代际财富传承浪潮。</p>
+                <p>第一代创始人老去，家族财富的边界越来越复杂——境内外资产交织、多重国籍身份、婚姻与继承风险、CRS税务透明化压力、接班人不确定性……高净值家族对专业顾问的需求，早已超越了任何单一产品或工具的范畴。</p>
+                <p>然而，市场上大多数家办或课程，仍然停留在讲解信托产品、保险工具、身份护照、家族宪章、税务合规等层面。</p>
+                <div class="highlight-box">这远远不够。</div>
+                <p>能够真正陪伴一个复杂家族走完传承全程的顾问，需要的不是更多产品知识，而是一套复合的、系统性的、跨法域的顾问能力——能诊断家族系统、设计整体结构、整合多方专业资源，并在数年服务中持续创造不可替代的价值。</p>
+                <p>这正是本研讨会的出发点。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section>
+        <div class="container">
+            <p class="section-label">About</p>
+            <h2 class="section-title">关于这门课</h2>
+            <div class="section-content">
+                <p>本研讨会以一个<strong>历经6年、真实落地的百亿家族的复杂全球传承项目（改编并脱敏）</strong>为核心案例基础，以孵化真正的家族办公室顾问为目标。</p>
+                <p>六个模块凝聚提炼了主讲人三段极为罕见的复合经验：</p>
+                <ul class="about-list">
+                    <li><strong>一、</strong> 在伦敦魔幻圈律所服务欧洲家族办公室及世界顶级投资机构的复杂架构设计经验</li>
+                    <li><strong>二、</strong> 在瑞信私行财富筹划部，服务大中华区数百位超高净值客户，设计定制化的海外信托、家族办公室架构、协调全球税务与资产规划的完整流程</li>
+                    <li><strong>三、</strong> 为内地百亿家族设计并全程陪跑传承体系六年——包括架构并担任该家族海外单一家族办公室CEO，直至二代顺利接班</li>
+                </ul>
+                <p>这不是一门教你"了解家族传承"的课，这是三天深度的闭门研讨会。它来自真实项目，服务真实需要，培养真实能力。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework -->
+    <section>
+        <div class="container">
+            <p class="section-label">Framework</p>
+            <h2 class="section-title">闭门会框架</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">全程以改编自真实项目的Y家族案例为主轴，八个模块构成完整的家族办公室顾问服务闭环。</p>
+
+            <div class="accordion">
+                <!-- Module 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块一｜家族办公室的真实逻辑
+                            <span class="en">The Real Function of a Family Office</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">在架构设计开始之前，先重新理解家族办公室在整个财富生态中的真实位置——以及顾问应当扮演的角色。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>家族办公室的类型与全球运作模式</li>
+                                <li>家办 ≠ 投资部门：真正的家办在解决什么问题</li>
+                                <li>家办顾问的角色定义与能力边界</li>
+                                <li>中国高净值服务市场的结构性误区：为什么大多数人在做错误的事</li>
+                                <li>如何在家族财富体系中建立差异化的顾问定位</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>深度思考个人在家族财富传承体系中的角色定位及自身业务的升级路径</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块二｜家族系统诊断
+                            <span class="en">Diagnosing the Family System</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">本模块是整个课程的核心诊断工具箱，也是与复杂家族建立深度信任关系的起点。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>顾问情境模拟：第一次见家主，如何在有限时间内建立信任并识别真实需求</li>
+                                <li>家族系统全景盘点：全球资产分布、家族成员结构、风险暴露点的系统梳理方法（Fan律工具箱）</li>
+                                <li>识别需求背后的真实问题：客户说的 vs. 客户真正需要的</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>完成Y家族风险的初步诊断和全球架构思路的方向和底层逻辑</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块三｜海外信托深度解析和架构设计底层逻辑
+                            <span class="en">Offshore Trust Structuring</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">本模块是海外重要工具的深度解析，也是复杂家族工具的真实设计和应用逻辑。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>海外信托架构核心逻辑：为什么信托首先是治理工具，而不是产品</li>
+                                <li>信托设立完整流程与关键参与方</li>
+                                <li>控制权与受益权的分离设计</li>
+                                <li>保护人机制、意愿书与家族治理的衔接方式</li>
+                                <li>真实失败案例解析：哪些信托结构看似合理，实则埋下长期风险</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>设计Y家族海外信托方案的初步框架</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块四｜跨境税务与监管环境
+                            <span class="en">Cross-Border Tax & Regulatory Environment</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">CRS+FACTA时代，每一个跨境结构都必须经受税务透明化的检验。看懂税务逻辑，是区分专业顾问与产品销售者的关键分水岭。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>CRS的实质影响：全球金融账户信息自动交换的真实穿透范围</li>
+                                <li>FACTA以及其他高净值人群常见国籍身份带来的税务影响</li>
+                                <li>联合国家庭的解决方案：税务居民身份、国籍规划与传承结构的交叉影响和规划底层逻辑</li>
+                                <li>高净值客户最常见的税务误区与风险暴露路径</li>
+                                <li>"可解释性"原则</li>
+                                <li>看似合规、实则埋雷的结构识别</li>
+                                <li>跨境税务筹划的顾问边界</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>完成Y家族跨境架构税务初步评估，识别主要风险点并重新评估海外信托架构的设计</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块五｜全球传承架构设计
+                            <span class="en">Global Succession Architecture and the True Family Office</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">从信托单点设计，进入整体财富架构的系统性思维。结合硅谷与斯坦福单一家办圈的前沿实践，理解真正家办的设计逻辑。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>信托、控股公司、基金会、SPV的功能比较与组合逻辑</li>
+                                <li>境内 / 香港 / 离岸多层结构的设计原则</li>
+                                <li>传统单一海外家族办公室架构：何时需要，如何搭建，关键设计要素</li>
+                                <li>平台型家办管理平台的构建逻辑</li>
+                                <li>硅谷与斯坦福单一家办圈的前沿模式与趋势</li>
+                                <li>"可解释性"原则：设计一个能对监管、税务机构、继承人都清晰说明的结构</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>完成Y家族全球传承结构草图</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块六｜中国内地架构解决方案
+                            <span class="en">Mainland China Structural Solutions</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">所有跨境架构的落地，最终都要回到中国底层。内地结构的问题，往往是传承规划中最容易被忽视、也最容易引爆的部分。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>民营企业历史遗留的结构性问题对传承的影响</li>
+                                <li>家族控股平台设计：有限合伙、公司制、境内家族信托的选择逻辑</li>
+                                <li>境内家族信托的现状、局限与实操路径</li>
+                                <li>跨境继承安排：内地资产如何对接境外结构</li>
+                                <li>婚姻风险管理：婚前安排、股权隔离、离婚场景下的结构性保护</li>
+                                <li>二代接班的真实障碍，及顾问如何有效介入</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>建立Y家族能够承接传承的中国底层架构，完善整体风险防御结构</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块七｜家族治理与三圈模型
+                            <span class="en">Family Governance and the Three-Circle Model</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">结构是骨架，治理才是让财富真正传得下去的软件。没有治理机制的传承架构，只是一张没有灵魂的图纸。</p>
+                            <p class="accordion-subtitle">核心议题</p>
+                            <ul class="accordion-list">
+                                <li>家族企业三阶段发展模型</li>
+                                <li>三圈模型（家族、企业、所有权）的交叉冲突逻辑</li>
+                                <li>家族为什么一定会冲突——以及如何在冲突爆发之前建立机制</li>
+                                <li>家族宪章的设计框架：内容边界、谈判过程、落地执行，以及其在中国内地传承场景中的真实目的和应用</li>
+                                <li>家族委员会、家族会议与家族办公室的治理协同，以及中国化的真实应用和变形</li>
+                                <li>从主讲人陪跑的中国企业家们的大量真实成功案例，解析为何西方及香港家族治理的体系在中国内地无法落地</li>
+                            </ul>
+                            <p class="accordion-output"><strong>实战输出：</strong>形成完整Y家族治理与传承综合方案</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            模块八｜实战转型商业模式研讨
+                            <span class="en">Business Model Transformation Workshop</span>
+                        </div>
+                        <span class="accordion-icon"></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <p class="accordion-quote">前七个模块解决的是"怎么做好顾问"的问题。最后这个模块，回答的是另一个同等重要的问题：你的业务，究竟做成什么形态，才能符合未来趋势，并在这个混乱的市场活得好？</p>
+                            <p class="accordion-subtitle">一、行业现状的清醒认知</p>
+                            <ul class="accordion-list">
+                                <li>当前中国家办市场正在经历一次结构性的分化</li>
+                                <li>以家办名义做产品销售的机构，将在监管收紧与客户成熟的双重压力下加速出清</li>
+                                <li>真正具备复合的系统的能力、能够陪跑跨境传承全程的顾问，正进入供不应求的窗口期</li>
+                            </ul>
+                            <p class="accordion-subtitle">二、三种模型的真实比较</p>
+                            <ul class="accordion-list">
+                                <li>单一家办、联合家办、虚拟家办与平台型家办</li>
+                                <li>三种模型的收费结构、客户粘性、可扩展性与竞争壁垒的横向比较</li>
+                            </ul>
+                            <p class="accordion-subtitle">三、平台型家办的构建逻辑</p>
+                            <ul class="accordion-list">
+                                <li>如何成为能整合律师、税务顾问、信托机构、投资团队的顾问协调平台</li>
+                                <li>如何搭建跨专业的外部专家网络</li>
+                                <li>主顾问角色的定位与价值</li>
+                                <li>中国市场的本土化变形：监管限制下，平台型家办的合规边界与可行路径</li>
+                                <li>香港与内地双平台的协同机会</li>
+                            </ul>
+                            <p class="accordion-subtitle">四、商业模型设计</p>
+                            <ul class="accordion-list">
+                                <li>项目制、年费制、佣金制的适用场景和转型路径</li>
+                                <li>如何向客户解释"你的价值在哪里"——定价的本质是价值的可见化</li>
+                                <li>闭门讨论：参会者分享各自业务模型，集体研判优劣势与升级方向</li>
+                            </ul>
+                            <p class="accordion-subtitle">五、案例推演</p>
+                            <p style="font-size: 14px; color: var(--text-light); margin: 10px 0;">以贯穿全程的Y家族为蓝本，推演一位独立顾问如何从首次接触该家族，到逐步建立不可替代的核心顾问地位，最终成立单一家办平台或自身的平台型家办——这条路是如何一步一步走出来的。</p>
+                            <p class="accordion-output"><strong>实战输出：</strong>每位参会者完成一份个人家办业务升级备忘录，包含：当前定位诊断、目标商业模型选择、核心能力缺口识别、未来12个月的具体行动路径</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Takeaways -->
+    <section>
+        <div class="container">
+            <p class="section-label">Takeaways</p>
+            <h2 class="section-title">三天结束，你将带走</h2>
+            <div class="takeaways">
+                <div class="takeaway-item">
+                    <h4>一套框架</h4>
+                    <p>面对复杂家族客户，从首次会面到方案交付的完整家办顾问工作体系（应用Fan律的系列实战工具）</p>
+                </div>
+                <div class="takeaway-item">
+                    <h4>一种思维</h4>
+                    <p>超越产品层面的全球架构性思维：不只问"需要买什么"，而是问"联合国家庭在全球范围都如何传承，传得好不好"</p>
+                </div>
+                <div class="takeaway-item">
+                    <h4>一个定位</h4>
+                    <p>清晰的职业升级路径：如何从单点服务者成为家族客户不可替代的核心顾问</p>
+                </div>
+                <div class="takeaway-item">
+                    <h4>一批连接</h4>
+                    <p>与同类背景专业人士在闭门环境中建立的真实专业网络</p>
+                </div>
+            </div>
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 20px;">前两期参会者涵盖内地、台湾、香港、澳洲的家族办公室创始人、家族成员、资产管理机构高管、资深律师及长期TOT等从业者。</p>
+        </div>
+    </section>
+
+    <!-- Participants -->
+    <section>
+        <div class="container">
+            <p class="section-label">Participants</p>
+            <h2 class="section-title">谁适合参加</h2>
+            <div class="section-content">
+                <p>本研讨会<strong>不面向公众开放</strong>，名额严格限制，申请者须满足以下条件并经主讲人审核确认。</p>
+                <p class="accordion-subtitle">职业背景（满足其一）</p>
+                <ul class="participants-list">
+                    <li><strong>家族成员</strong>，有意愿或责任主导规划家族财富传承、设立或管理家族办公室</li>
+                    <li><strong>律师 / 律所合伙人或资深律师</strong>，执业领域涉及公司、信托、税务、家事、基金、跨境业务等</li>
+                    <li><strong>私人银行 / 财富管理机构从业人员</strong>，直接服务高净值或超高净值客户</li>
+                    <li><strong>信托公司从业人员</strong>，具备家族信托或跨境信托服务实际经验</li>
+                    <li><strong>会计师 / 税务顾问</strong>，具有跨境税务规划或财富传承服务实际经验</li>
+                    <li><strong>保险从业人员</strong>，专注高净值客户的综合财富规划，而非单纯产品销售</li>
+                    <li><strong>家族办公室 / 资产管理机构从业人员</strong>，希望系统补足体系化家办顾问能力，成为家族一站式服务平台</li>
+                </ul>
+                <p class="accordion-subtitle">经验要求</p>
+                <ul class="participants-list">
+                    <li>从业年限不少于 <strong>5年</strong></li>
+                    <li>有直接服务高净值客户（资产规模通常在 <strong>3,000万人民币以上</strong>）的实际项目经验</li>
+                    <li>有意向将家族办公室顾问方向作为核心业务发展路径，而非短期学习</li>
+                </ul>
+                <div class="not-suitable">
+                    <strong>不适合参加：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>以销售产品（保险产品、基金产品、信托产品等）为学习目标</li>
+                        <li>无高净值客户直接服务经验</li>
+                        <li>希望学习投资策略或产品配置技巧者</li>
+                    </ul>
+                </div>
+                <p style="font-size: 14px; color: var(--text-muted); margin-top: 20px; font-style: italic;">报名后，主讲人将与申请者进行背景沟通，双向确认匹配度。录取通知发出后，缴纳定金即可锁定席位。不符合条件者不予录取，已缴费用全额退还。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speaker -->
+    <section class="speaker-section">
+        <div class="container">
+            <p class="section-label">Speaker</p>
+            <h2 class="section-title">主讲人</h2>
+            <div class="section-content">
+                <h3 class="speaker-title">王璠 Fan Wang @Fan律全球家办圈</h3>
+                <p class="speaker-subtitle">英格兰及威尔士执业律师 · 家族财富传承及家族办公室实战专家 · 近20年跨境落地实战经验</p>
+
+                <div class="speaker-block">
+                    <h4>学术背景</h4>
+                    <p style="color: var(--text-light);">英国<strong>牛津大学</strong> 法律硕士（LLM）｜美国<strong>沃顿商学院</strong> 管理发展课程｜中国政法大学 法学学士</p>
+                </div>
+
+                <div class="speaker-block">
+                    <h4>职业经历</h4>
+                    <ul class="speaker-compact-list">
+                        <li>现任 <strong>Nixon Peabody CWL律师行</strong> Director of Funds and Private Clients</li>
+                        <li>现任 <strong>Amrita Capital Limited</strong> Legal Partner</li>
+                        <li>现任 <strong>北京观韬律师事务所</strong> 家族传承研究委员会 特邀顾问</li>
+                        <li>现任 <strong>Visus Trust</strong> 香港信托公司创始股东</li>
+                        <li>曾任 <strong>百亿家族海外单一家办</strong> 首任CEO（2017年以欧洲传统单一家办模式孵化、架构、创设、管理并成功运营）</li>
+                        <li>曾任 <strong>瑞士信贷（Credit Suisse）</strong> 董事，香港财富筹划部北亚区负责人</li>
+                        <li>曾任 <strong>年利达律师事务所（Linklaters）</strong> 伦敦总部律师（魔幻圈），专注复杂基金结构设计，服务欧洲家族办公室</li>
+                        <li>曾就职于 <strong>Cadwalader LLP</strong> 北京代表处（华尔街历史最悠久律师事务所）</li>
+                        <li>与<strong>硅谷及斯坦福</strong>单一家族办公室圈、欧洲单一家办圈长期合作，持续追踪全球家办最前沿实践</li>
+                    </ul>
+                </div>
+
+                <div class="speaker-block">
+                    <h4>代表项目</h4>
+                    <ul class="speaker-compact-list">
+                        <li>为<strong>内地某百亿家族</strong>设计全球传承体系并全程陪跑六年，担任其单一家族办公室CEO，直至二代顺利接班——本课程核心案例即改编自此项目</li>
+                        <li>为<strong>30+合伙人</strong>首次设计创新性信托解决方案，设立混合型根西岛离岸信托，持有约5亿美元流动性资产，解决多国籍、多受益人、复杂税务身份等高难度问题</li>
+                        <li>目前作为独立家族顾问服务<strong>A10–A12量级</strong>家族客户</li>
+                        <li>为<strong>数十位超高净值企业家</strong>提供家族传承全程方案，涵盖跨境财富传承、全球税务筹划、海外信托架构及家族治理</li>
+                        <li>为<strong>贝莱德（BlackRock）、高盛（Goldman Sachs）、中国投资公司（CIC）</strong>等顶级机构提供基金架构设计及投资架构咨询</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section>
+        <div class="container">
+            <p class="section-label">Registration</p>
+            <h2 class="section-title">报名信息</h2>
+            <table class="info-table">
+                <tr>
+                    <td>时间</td>
+                    <td>2026年5月12日（周二）— 5月14日（周四），共三天</td>
+                </tr>
+                <tr>
+                    <td>地点</td>
+                    <td>上海西虹桥（具体场地确认录取后告知）</td>
+                </tr>
+                <tr>
+                    <td>研讨费用</td>
+                    <td><strong style="color: var(--gold);">RMB 19,888</strong>（仅涵盖三天闭门会，餐饮住宿交通自理）</td>
+                </tr>
+                <tr>
+                    <td>报名方式</td>
+                    <td>私信主讲人，简述从业背景与报名意向</td>
+                </tr>
+                <tr>
+                    <td>录取流程</td>
+                    <td>提交背景说明 → 主讲人沟通确认 → 主讲人确认邀请 → 缴纳定金锁定席位</td>
+                </tr>
+                <tr>
+                    <td>截止</td>
+                    <td>闭门小班，限额录取，额满即止</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <p class="cta-note">本研讨会采用严格闭门原则。所有讨论内容均为保密信息，参与者不得向任何第三方披露或传播。</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="disclaimer">
+                <strong>保密与知识产权声明</strong><br><br>
+                本研讨会全部框架、方法论、案例结构及讲义资料，均为王璠（Fan Wang）的原创知识产权，未经书面许可不得复制、传播或用于商业用途。禁止录音、录像、录屏及拍摄课件内容。
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Close all items
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
